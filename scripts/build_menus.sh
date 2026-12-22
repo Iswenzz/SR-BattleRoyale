@@ -24,5 +24,7 @@ cp -rv ui_mp "$GAME/raw"
 
 # Compile
 cd "$GAME/bin"
+# A failed link leaves no old zone behind to copy
+rm -fv "$GAME/zone/english/mod.ff"
 ./linker_pc -language english -compress -cleanup mod
 cp -v "$GAME/zone/english/mod.ff" "$MOD/mod.ff"
