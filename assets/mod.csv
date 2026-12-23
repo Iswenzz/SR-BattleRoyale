@@ -122,19 +122,6 @@ xmodel,x_hexagon
 xmodel,x_mirror
 xmodel,x_screen
 xmodel,x_space_curvature
-xmodel,x_spray10
-xmodel,x_spray11
-xmodel,x_spray12
-xmodel,x_spray13
-xmodel,x_spray14
-xmodel,x_spray15
-xmodel,x_spray16
-xmodel,x_spray17
-xmodel,x_spray18
-xmodel,x_spray19
-xmodel,x_spray7
-xmodel,x_spray8
-xmodel,x_spray9
 xmodel,x_volumetric_clouds
 
 // Materials
@@ -230,13 +217,6 @@ fx,speedrun/purple_fx
 fx,speedrun/red_fx
 fx,speedrun/secrettrig_fx
 fx,speedrun/secrettrigcircle_fx
-fx,speedrun/spray0
-fx,speedrun/spray1
-fx,speedrun/spray2
-fx,speedrun/spray3
-fx,speedrun/spray4
-fx,speedrun/spray5
-fx,speedrun/spray6
 fx,speedrun/vip_trail1
 fx,speedrun/vip_trail2
 fx,speedrun/vip_trail3

@@ -1,5 +1,5 @@
 #include "ui/components/base.inc"
-#include "ui/shared/frame_layout.inc"
+#include "ui/shared/page_layout.inc"
 
 {
 	menuDef

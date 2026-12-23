@@ -7,10 +7,10 @@
 #define MAIN_QUIT				open exit_popmenu;
 #define MAIN_ABOUT				open about_page_1; close main_mp;
 
-// One stat on a row: label on the left in the muted white, value on the right.
+// One stat on a row: label on the left in the muted white, value on the right, a line under it.
 #define MAIN_STAT(y, label, value) \
-	RAIL_TEXT(439, y, 190, 40, label, 0.28, ITEM_ALIGN_MIDDLE_LEFT, 8, RAIL_MUTED) \
-	RAIL_TEXT(439, y, 190, 40, value, 0.3, ITEM_ALIGN_MIDDLE_RIGHT, -8, RAIL_WHITE)
+	RAIL_TEXT(448, y, 172, 40, label, 0.27, ITEM_ALIGN_MIDDLE_LEFT, 2, RAIL_MUTED) \
+	RAIL_TEXT(448, y, 172, 40, value, 0.32, ITEM_ALIGN_MIDDLE_RIGHT, -2, RAIL_WHITE)
 
 #define MAIN_SHADER(x, y, w, h, materialArg, vis) \
 	itemDef \
@@ -50,47 +50,42 @@
 		RAIL_ENTRY(8, 10, 372, 158, 28, "Quit", MAIN_QUIT)
 
 		// Player
-		SR_FRAME(192, 10, 438, 62)
-		RAIL_FILL(192, 10, 2, 62, RAIL_PURPLE)
 		itemDef
 		{
 			name			"rankIcon"
-			rect			204 21 40 40 SR_ALIGN_TOP_SUBLEFT
+			rect			192 10 34 34 SR_ALIGN_TOP_SUBLEFT
 			style			WINDOW_STYLE_SHADER
 			exp				material(tablelookup("mp/rankIconTable.csv", 0, stat(2350), stat(2326) + 1))
 			visible			1
 			decoration
 		}
-		RAIL_TEXT(254, 16, 300, 26, dvarString("name"), 0.4, ITEM_ALIGN_MIDDLE_LEFT, 0, RAIL_WHITE)
-		RAIL_TEXT(254, 42, 300, 20, dvarString("sr_admin_role"), 0.26, ITEM_ALIGN_MIDDLE_LEFT, 0, RAIL_MUTED)
-		MAIN_SHADER(576, 31, 20, 20, "speedrunner_logo", when(stat(2001) >= 10))
-		MAIN_SHADER(602, 31, 20, 20, "vip_status", when(stat(2000)))
+		RAIL_TEXT(234, 8, 300, 22, dvarString("name"), 0.38, ITEM_ALIGN_MIDDLE_LEFT, 0, RAIL_WHITE)
+		RAIL_TEXT(234, 27, 300, 16, dvarString("sr_admin_role"), 0.24, ITEM_ALIGN_MIDDLE_LEFT, 0, RAIL_MUTED)
+		MAIN_SHADER(568, 17, 20, 20, "speedrunner_logo", when(stat(2001) >= 10))
+		MAIN_SHADER(593, 17, 27, 20, "vip_status", when(stat(2000)))
 
 		// Map
-		SR_FRAME(192, 82, 238, 190)
-		SR_FRAME_HEADER(dvarString("mapname"), 195, 84, 234, 25, 6)
-		MAIN_SHADER(195, 109, 234, 161, "$levelBriefing", 1)
+		MAIN_SHADER(192, 52, 240, 160, "$levelBriefing", 1)
+		RAIL_FILL(192, 192, 240, 20, 0 0 0 0.7)
+		RAIL_TEXT(192, 192, 240, 20, dvarString("mapname"), 0.28, ITEM_ALIGN_MIDDLE_LEFT, 6, RAIL_WHITE)
 
 		// Stats
-		SR_FRAME_SECONDARY(438, 82, 192, 190)
-		SR_FRAME_HEADER("Stats", 441, 84, 188, 25, 6)
-		MAIN_STAT(110, "Kills", ("" + stat(2303)))
-		MAIN_STAT(150, "Deaths", ("" + stat(2305)))
-		MAIN_STAT(190, "Accuracy", ("" + stat(2325)))
-		MAIN_STAT(230, "Wins", ("" + stat(2316)))
-		RAIL_FILL(447, 150, 174, 1, RAIL_LINE)
-		RAIL_FILL(447, 190, 174, 1, RAIL_LINE)
-		RAIL_FILL(447, 230, 174, 1, RAIL_LINE)
+		MAIN_STAT(52, "Kills", ("" + stat(2303)))
+		MAIN_STAT(92, "Deaths", ("" + stat(2305)))
+		MAIN_STAT(132, "Accuracy", ("" + stat(2325)))
+		MAIN_STAT(172, "Wins", ("" + stat(2316)))
+		RAIL_FILL(448, 92, 172, 1, RAIL_LINE)
+		RAIL_FILL(448, 132, 172, 1, RAIL_LINE)
+		RAIL_FILL(448, 172, 172, 1, RAIL_LINE)
 
 		// About
-		SR_FRAME(192, 282, 438, 120)
-		SR_FRAME_HEADER("About", 195, 284, 434, 25, 6)
+		RAIL_FILL(192, 228, 428, 1, RAIL_LINE)
 		itemDef
 		{
 			name			"aboutText"
-			rect			202 312 418 60 SR_ALIGN_TOP_SUBLEFT
+			rect			192 240 428 60 SR_ALIGN_TOP_SUBLEFT
 			type			ITEM_TYPE_TEXT
-			text			"The popular battle royale gamemode from other games such as Player Unknown's Battlegrounds, Fortnite, H1Z1, recreated on Call of Duty 4!\n\nFor more info, ^2click Read More^7."
+			text			"The popular battle royale gamemode from other games such as Player Unknown's Battlegrounds, Fortnite, H1Z1, recreated on Call of Duty 4!\n\nFor more info, ^2click About the server^7."
 			textfont		UI_FONT_NORMAL
 			textscale		0.26
 			textstyle		ITEM_TEXTSTYLE_SHADOWED
@@ -100,6 +95,6 @@
 			visible			1
 			decoration
 		}
-		RAIL_BUTTON(9, 530, 374, 92, 22, "Read more", 0.26, MAIN_ABOUT)
+		RAIL_BUTTON(9, 192, 372, 204, 28, "About the server", 0.28, MAIN_ABOUT)
 	}
 }

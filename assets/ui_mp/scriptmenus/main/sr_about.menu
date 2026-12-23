@@ -1,9 +1,9 @@
-// About pages: a striped contents list down the left with every chapter one click away, the page beside it.
+// About pages: a list down the left with every chapter one click away, the page beside it.
 #include "ui/components/base.inc"
 
 #define ABOUT_TEXT_COLOR	0.85 0.85 0.85 1
 #define ABOUT_HOVER(pid)	(localVarInt(ui_about_hover) == pid)
-#define ABOUT_ROW_Y(pk)		(84 + ((pk) - 1) * 34)
+#define ABOUT_ROW_Y(pk)		(56 + ((pk) - 1) * 34)
 
 #define ABOUT_TITLE_1		"Welcome"
 #define ABOUT_TITLE_2		"Commands"
@@ -64,14 +64,14 @@
 	}
 
 // Clickable part of a page link. pid lights the ABOUT_HOVER items drawn under it, unique in the page.
-#define ABOUT_HIT(pid, px, py, pw, ph, plabel, palign, palignx, ptarget, pcond) \
+#define ABOUT_HIT(pid, px, py, pw, ph, plabel, pscale, palign, palignx, ptarget, pcond) \
 	itemDef \
 	{ \
 		type			ITEM_TYPE_BUTTON \
 		rect			px py pw ph SR_ALIGN_TOP_SUBLEFT \
 		text			plabel \
 		textfont		UI_FONT_NORMAL \
-		textscale		0.26 \
+		textscale		pscale \
 		textstyle		ITEM_TEXTSTYLE_SHADOWED \
 		textalign		palign \
 		textalignx		palignx \
@@ -96,17 +96,18 @@
 
 // pk is the chapter listed, ppage the page drawing the list; both are plain numbers.
 #define ABOUT_CHAPTER(pk, ptitle, ppage) \
-	ABOUT_FILL_IF(38, ABOUT_ROW_Y(pk), 154, 34, 0.5 0.1 1 0.55, pk == ppage) \
-	ABOUT_FILL_IF(38, ABOUT_ROW_Y(pk), 3, 34, 0 1 1 1, pk == ppage) \
-	ABOUT_FILL_IF(38, ABOUT_ROW_Y(pk), 154, 34, 0 1 1 0.14, ABOUT_HOVER(pk)) \
-	ABOUT_LABEL(44, ABOUT_ROW_Y(pk), 20, 34, #pk, 0.26, ITEM_ALIGN_MIDDLE_RIGHT, ABOUT_TEXT_COLOR) \
-	ABOUT_HIT(pk, 38, ABOUT_ROW_Y(pk), 154, 34, ptitle, ITEM_ALIGN_MIDDLE_LEFT, 34, about_page_##pk, 1)
+	ABOUT_FILL(36, ABOUT_ROW_Y(pk), 128, 31, 0 0 0 0.4) \
+	ABOUT_FILL_IF(36, ABOUT_ROW_Y(pk), 128, 31, 0.5 0.1 1 0.45, pk == ppage) \
+	ABOUT_FILL_IF(36, ABOUT_ROW_Y(pk), 2, 31, 0.5 0.1 1 1, pk == ppage) \
+	ABOUT_FILL_IF(36, ABOUT_ROW_Y(pk), 128, 31, 1 1 1 0.1, ABOUT_HOVER(pk)) \
+	ABOUT_FILL_IF(36, ABOUT_ROW_Y(pk), 2, 31, 0 1 1 1, ABOUT_HOVER(pk)) \
+	ABOUT_HIT(pk, 36, ABOUT_ROW_Y(pk), 128, 31, ptitle, 0.28, ITEM_ALIGN_MIDDLE_LEFT, 10, about_page_##pk, 1)
 
 // Previous or next. Like the original, the first page's previous and the last page's next reopen it.
 #define ABOUT_STEP(pid, px, plabel, ptarget) \
-	ABOUT_FILL(px, 364, 100, 26, 0.5 0.1 1 0.45) \
-	ABOUT_FILL_IF(px, 364, 100, 26, 0 1 1 0.2, ABOUT_HOVER(pid)) \
-	ABOUT_HIT(pid, px, 364, 100, 26, plabel, ITEM_ALIGN_MIDDLE_CENTER, 0, ptarget, 1)
+	ABOUT_FILL(px, 364, 40, 30, 1 1 1 0.1) \
+	ABOUT_FILL_IF(px, 364, 40, 30, 1 1 1 0.12, ABOUT_HOVER(pid)) \
+	ABOUT_HIT(pid, px, 364, 40, 30, plabel, 0.34, ITEM_ALIGN_MIDDLE_CENTER, 0, ptarget, 1)
 
 #define ABOUT_PAGE(ppage, pprev, pnext, ptitle, pbody) \
 	menuDef \
@@ -127,30 +128,23 @@
 			name			"window" \
 			rect			30 50 580 350 SR_ALIGN_TOP_SUBLEFT \
 			style			WINDOW_STYLE_FILLED \
-			backcolor		0 0 0 0.6 \
-			border			WINDOW_BORDER_FULL \
-			bordersize		1 \
-			bordercolor		0.5 0.1 1 0.6 \
+			backcolor		SR_WINDOW_BACKCOLOR \
 			visible			1 \
 			decoration \
 		} \
-		ABOUT_FILL(31, 51, 168, 348, 0 0 0 0.35) \
-		ABOUT_FILL(199, 51, 2, 348, 0.5 0.1 1 0.8) \
-		ABOUT_LABEL(44, 52, 140, 30, "Contents", 0.24, ITEM_ALIGN_MIDDLE_LEFT, ABOUT_TEXT_COLOR) \
-		ABOUT_FILL(38, 84, 154, 170, 0 0 0 0.3) \
-		ABOUT_FILL(38, ABOUT_ROW_Y(2), 154, 34, 1 1 1 0.04) \
-		ABOUT_FILL(38, ABOUT_ROW_Y(4), 154, 34, 1 1 1 0.04) \
+		ABOUT_FILL(30, 50, 140, 350, 0 0 0 0.4) \
+		ABOUT_FILL(170, 50, 1, 350, 0.5 0.1 1 1) \
 		ABOUT_CHAPTER(1, ABOUT_TITLE_1, ppage) \
 		ABOUT_CHAPTER(2, ABOUT_TITLE_2, ppage) \
 		ABOUT_CHAPTER(3, ABOUT_TITLE_3, ppage) \
 		ABOUT_CHAPTER(4, ABOUT_TITLE_4, ppage) \
 		ABOUT_CHAPTER(5, ABOUT_TITLE_5, ppage) \
-		ABOUT_LABEL(216, 52, 380, 36, ptitle, 0.42, ITEM_ALIGN_MIDDLE_LEFT, 1 1 1 1) \
-		ABOUT_FILL(216, 90, 380, 2, 0.5 0.1 1 1) \
-		ABOUT_BODY(216, 116, pbody) \
-		ABOUT_STEP(11, 216, "< Previous", about_page_##pprev) \
-		ABOUT_LABEL(316, 364, 180, 26, #ppage ## " / 5", 0.26, ITEM_ALIGN_MIDDLE_CENTER, ABOUT_TEXT_COLOR) \
-		ABOUT_STEP(12, 496, "Next >", about_page_##pnext) \
+		ABOUT_LABEL(190, 56, 400, 34, ptitle, 0.48, ITEM_ALIGN_MIDDLE_LEFT, 1 1 1 1) \
+		ABOUT_FILL(190, 92, 402, 1, 1 1 1 0.1) \
+		ABOUT_BODY(190, 118, pbody) \
+		ABOUT_STEP(11, 36, "<", about_page_##pprev) \
+		ABOUT_LABEL(76, 364, 48, 30, #ppage ## " / 5", 0.26, ITEM_ALIGN_MIDDLE_CENTER, ABOUT_TEXT_COLOR) \
+		ABOUT_STEP(12, 124, ">", about_page_##pnext) \
 		execKeyInt 13 \
 		{ \
 			scriptmenuresponse "enter"; \

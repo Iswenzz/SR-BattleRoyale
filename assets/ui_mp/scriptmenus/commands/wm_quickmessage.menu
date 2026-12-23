@@ -1,7 +1,7 @@
 #define LAYOUT_NAME					"quickmessage"
 #define LAYOUT_SIZE_X				186
 #define LAYOUT_BORDER_COLOR			0 0 0 0.9
-#define LAYOUT_BACKCOLOR  			0 0 0 0.85
+#define LAYOUT_BACKCOLOR  			SR_WINDOW_BACKCOLOR
 #define ORIGIN_QUICKMESSAGEWINDOW	0 16
 
 #include "ui/components/base.inc"
