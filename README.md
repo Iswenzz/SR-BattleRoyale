@@ -8,6 +8,13 @@ The mod comes with its own custom map, ``MP_BR_BLACKOUT``, designed for over 30 
 
 Each match begins with all players aboard a plane, ready to drop into the map by parachute. Once on the ground, you must scavenge for weapons and gear — grenades, smokes, flashbangs, med kits, and bandages are all scattered across the map. After some time an objective point appears on the minimap, which can also be opened as a full-screen map. The safe zone progressively closes in, and staying outside it will cost you health. The last player standing wins.
 
+## Features
+* Plane drop — Jump with everyone else and land by parachute
+* Loot — Weapons, grenades, smokes, flashbangs, med kits and bandages across the map
+* Safe zone — Closes in over time and hurts anyone outside
+* Map — On the minimap or full screen
+* Spectate — Watch the players left after you die
+
 ## Documentation
 * [API](https://github.com/Iswenzz/SR-Dev/blob/master/docs/battleroyale.md)
 * [Example](https://github.com/Iswenzz/SR-BattleRoyale/blob/master/maps/mp/mp_creek.gsc)
