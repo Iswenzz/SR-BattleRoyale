@@ -69,7 +69,7 @@ cp -rv xmodelsurfs "$GAME/raw"
 
 # Shaders
 cd "$GAME/raw/shader_bin"
-for shader in portal_view q3_envmap sr_aurora sr_blur sr_bokeh sr_edge sr_glitch sr_grid sr_hexagon sr_loader sr_mirror sr_psy_edge sr_psy_glass sr_screen sr_shake sr_space_curvature sr_spray sr_translate sr_triangles sr_vhs sr_volumetric_clouds sr_zoom; do
+for shader in portal_view q3_envmap sr_aurora sr_blur sr_bokeh sr_edge sr_frames sr_glitch sr_grid sr_hexagon sr_item sr_loader sr_mirror sr_psy_edge sr_psy_glass sr_screen sr_shake sr_space_curvature sr_spray sr_translate sr_triangles sr_vhs sr_volumetric_clouds sr_zoom iz_sphere iz_sphere_mc; do
 	./shader_tool "$shader" || echo "FAILED: $shader"
 done
 
